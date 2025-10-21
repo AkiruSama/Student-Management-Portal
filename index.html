@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <title>Student Details | UiTM</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+/*         body {
+    background-image: url('https://uitm.edu.my/images/slideshow/thebysubject2025_1webbanner.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+} */
+
+        .card-container {
+            perspective: 1000px;
+        }
+        .card {
+            width: 200px;
+            height: 320px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s;
+        }
+        .card.flipped {
+            transform: rotateY(180deg);
+        }
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+        }
+        .card-back {
+            transform: rotateY(180deg);
+        }
+        @keyframes flash {
+    0% { opacity: 1; }
+    50% { opacity: 0; }
+    100% { opacity: 1; }
+}
+.status-active {
+    color: green;
+    font-weight: bold;
+    animation: flash 1s infinite;
+}
+
+        img {
+    image-rendering: crisp-edges;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: -o-crisp-edges;
+    image-rendering: -webkit-optimize-contrast;
+}
+
+
+#menu {
+    transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+}
+#menu.show {
+    max-height: 200px;
+    opacity: 1;
+}
+
+
+
+body {
+    font-family: 'Montserrat', Arial, sans-serif;
+}
+
+        .desktop-menu {
+            display: none;
+        }
+        @media (min-width: 768px) {
+            .desktop-menu {
+                display: flex;
+            }
+            .mobile-menu {
+                display: none;
+            }
+        }
+
+       nav a {
+    padding: 8px 12px;
+    border-radius: 4px;
+    transition: background-color 0.3s, color 0.3s;
+    text-decoration: none;
+}
+
+nav a:hover {
+    background-color: rgba(0, 0, 0, 0.1); /* Warna cerah untuk highlight */
+    text-decoration: none; /* Buang garis bawah */
+}
+.page-title {
+    font-size: 2rem;
+    font-weight: bold;
+    text-align: center;
+    color: #000000;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+
+    </style>
+</head>
+<body class="bg-gray-100 font-sans">
+    <header class="bg-blue-900 text-white py-4">
+        <div class="max-w-6xl mx-auto flex items-center justify-between px-6">
+            <img src="uitmlogo.png" alt="UiTM Logo" class="h-12">
+            <button id="menu-btn" class="md:hidden text-white text-xl">☰</button>
+<nav class="desktop-menu">
+                <ul class="flex space-x-6">
+                    <li><a href="#" class="hover:underline">Home</a></li>
+                    <li><a href="#" class="hover:underline">About</a></li>
+                    <li><a href="#" class="hover:underline">Student Info</a></li>
+                    <li><a href="#" class="hover:underline">Contact</a></li>
+                </ul>
+            </nav>
+
+        </div>
+
+        <nav id="menu" class="mobile-menu">
+            <ul class="flex flex-col space-y-4 p-4">
+                <li><a href="#" class="hover:underline">Home</a></li>
+                <li><a href="#" class="hover:underline">About</a></li>
+                <li><a href="#" class="hover:underline">Student Info</a></li>
+                <li><a href="#" class="hover:underline">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    
+    <div class="max-w-4xl mx-auto p-6">
+        <h2 class="page-title">Student Management Portal</h2>
+        <div class="bg-white shadow-md rounded-lg p-6 mt-6">
+            <h2 class="text-xl font-bold mb-4 text-center">Student Details</h2>
+            <br>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <p><strong>Name:</strong> Mohd Amirul Aleeq Che Karola</p>
+                    <p><strong>Student ID:</strong> 2023142069</p>
+                    <p><strong>Program:</strong> Bachelor of Computer Science</p>
+                    <p><strong>Faculty:</strong> College of Computing, Informatics and Mathematics</p>
+                    <p><strong>Email:</strong> 2023142069@student.uitm.edu.my</p>
+                </div>
+                <div>
+                    <p><strong>Phone:</strong> 01129451689</p>
+                    <p><strong>Address:</strong> Lot 1291, Kampung Binjal Kubang Terap, 17000 Pasir Mas, Kelantan</p>
+                    <p><strong>Enrolled:</strong> 2023</p>
+                    <p><strong>Status:</strong> <span class="status-active">Active</span></p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="bg-white shadow-md rounded-lg p-6 mt-6 text-center">
+            <h2 class="text-xl font-bold mb-4">Student Card</h2>
+            <br>
+            <div class="flex justify-center">
+                <div class="card-container" onclick="toggleCard()">
+                    <div class="card" id="studentCard">
+                        <img src="kadpelajard.png" alt="Student Card Front" class="card-face w-48 h-64 rounded-lg shadow-md">
+                        <img src="kadpelajarb.png" alt="Student Card Back" class="card-face card-back w-48 h-64 rounded-lg shadow-md">
+                    </div>
+                </div>
+            </div>
+            <button onclick="toggleCard()" class="mt-4 bg-blue-600 text-white px-4 py-2 rounded-md shadow-md hover:bg-blue-700">
+                Flip Card
+            </button>
+        </div>
+    </div>
+    
+    <footer class="bg-blue-900 text-white text-center py-4 mt-6">
+        <p>&copy; 2025 Universiti Teknologi MARA (UiTM). All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        function toggleCard() {
+            document.getElementById("studentCard").classList.toggle("flipped");
+        }
+    
+        document.getElementById("menu-btn").addEventListener("click", function() {
+            let menu = document.getElementById("menu");
+            menu.classList.toggle("show");
+        });
+
+
+
+
+
+
+    </script>
+</body>
+</html>
